@@ -1,9 +1,8 @@
-
 name: Playwright Tests
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
 
 jobs:
@@ -11,9 +10,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v6
+      - name: Checkout repository
+        uses: actions/checkout@v6
 
-      - uses: actions/setup-node@v6
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
         with:
           node-version: lts/*
           cache: npm
@@ -22,15 +23,18 @@ jobs:
         run: npm ci
 
       - name: Install Playwright browsers
-       run: npx playwright install --with-deps
+        run: npx playwright install --with-deps
+
       - name: Run Playwright tests
         run: npx playwright test
         env:
           SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
 
-      - uses: actions/upload-artifact@v5
-        if: ${{ !cancelled() }}
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v5
         with:
           name: playwright-report
           path: playwright-report/
           retention-days: 14
+          if-no-files-found: ignore
