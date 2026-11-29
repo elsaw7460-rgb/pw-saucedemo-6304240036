@@ -1,5 +1,7 @@
 # Praktikum Otomasi Pengujian dengan Playwright
 
+![Playwright Tests](https://github.com/elsaw7460-rgb/pw-saucedemo-6304240036/actions/workflows/playwright.yml/badge.svg)
+
 Pada praktikum ini, saya melakukan pengujian otomatis pada website SauceDemo menggunakan Playwright. Pengujian ini dilakukan untuk mencoba beberapa fitur yang tersedia, mulai dari login sampai proses pembelian produk.
 
 ## Teknologi yang Digunakan
@@ -24,7 +26,8 @@ pw-saucedemo/
 ├── tests/
 │   ├── fixtures.js
 │   ├── login.spec.js
-│   └── checkout.spec.js
+│   ├── checkout.spec.js
+│   └── problem-user.spec.js
 ├── playwright.config.js
 ├── package.json
 ├── package-lock.json
@@ -56,7 +59,7 @@ npx playwright test --project=firefox
 npx playwright test --project=webkit
 ```
 
-Untuk melihat hasil pengujian dalam bentuk laporan HTML, jalankan:
+Untuk melihat hasil pengujian dalam bentuk laporan HTML, jalankan perintah:
 
 ```bash
 npx playwright show-report
@@ -81,4 +84,6 @@ Setiap browser menjalankan pengujian masing-masing dan menghasilkan laporan yang
 
 ## Hasil Pengujian
 
-Dari pengujian yang sudah saya jalankan, seluruh 21 pengujian pada file `checkout.spec.js` berhasil dijalankan. Saya mencoba pengujian tersebut menggunakan Chromium, Firefox, dan WebKit. Pengujian melalui GitHub Actions juga berhasil pada ketiga browser tersebut.
+Dari pengujian yang sudah saya jalankan, terdapat 21 pengujian pada file `checkout.spec.js` yang berhasil dijalankan menggunakan Chromium, Firefox, dan WebKit.
+
+Saya juga menjalankan pengujian pada file `problem-user.spec.js` dengan hasil 6 passed. Pengujian ini menggunakan akun `standard_user` dan `problem_user` pada ketiga browser. Pada akun `
