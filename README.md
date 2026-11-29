@@ -1,32 +1,54 @@
-
 # Praktikum Otomasi Pengujian dengan Playwright
 
-Proyek ini dibuat untuk praktikum Pengujian dan Pemeliharaan Perangkat Lunak menggunakan Playwright pada website SauceDemo.
+Pada praktikum ini, saya melakukan pengujian otomatis pada website SauceDemo menggunakan Playwright. Pengujian ini dilakukan untuk mencoba beberapa fitur yang tersedia, mulai dari login sampai proses pembelian produk.
 
-![Playwright Tests](https://github.com/elsaw7460-rgb/pw-saucedemo-6304240036/actions/workflows/playwright.yml/badge.svg)
+## Teknologi yang Digunakan
 
-## Teknologi
 - Node.js
 - Playwright
 - JavaScript
 - GitHub Actions
 
-## Instalasi
+## Struktur Folder
+
+```text
+pw-saucedemo/
+├── .github/
+│   └── workflows/
+│       └── playwright.yml
+├── pages/
+│   ├── LoginPage.js
+│   ├── InventoryPage.js
+│   ├── CartPage.js
+│   └── CheckoutPage.js
+├── tests/
+│   ├── fixtures.js
+│   ├── login.spec.js
+│   └── checkout.spec.js
+├── playwright.config.js
+├── package.json
+├── package-lock.json
+└── README.md
+```
+
+## Cara Instalasi
+
+Sebelum menjalankan pengujian, instal terlebih dahulu package yang dibutuhkan dengan perintah berikut:
 
 ```bash
 npm install
 npx playwright install
 ```
 
-## Menjalankan Pengujian
+## Cara Menjalankan Pengujian
 
-Menjalankan seluruh pengujian:
+Untuk menjalankan semua pengujian, gunakan perintah:
 
 ```bash
 npx playwright test
 ```
 
-Menjalankan pengujian pada browser tertentu:
+Jika ingin menjalankan pengujian pada browser tertentu, gunakan perintah berikut:
 
 ```bash
 npx playwright test --project=chromium
@@ -34,33 +56,29 @@ npx playwright test --project=firefox
 npx playwright test --project=webkit
 ```
 
-Membuka laporan HTML:
+Untuk melihat hasil pengujian dalam bentuk laporan HTML, jalankan:
 
 ```bash
 npx playwright show-report
 ```
 
-## Cakupan Pengujian
+## Fitur yang Diuji
 
-1. Login berhasil dan gagal.
-2. Pengujian beberapa akun pengguna.
-3. Menambahkan dan menghapus produk dari keranjang.
-4. Pengurutan nama dan harga produk.
-5. Proses checkout berhasil dan gagal.
-6. Pengujian pada Chromium, Firefox, dan WebKit.
+Beberapa fitur yang saya uji pada website SauceDemo antara lain:
 
-## GitHub Actions
+1. Proses login menggunakan akun yang benar maupun salah.
+2. Penggunaan beberapa jenis akun pengguna.
+3. Menambahkan produk ke keranjang belanja.
+4. Menghapus produk yang sudah dimasukkan ke keranjang.
+5. Mengurutkan produk berdasarkan nama dan harga.
+6. Melakukan checkout dengan data yang lengkap maupun kosong.
 
-Pengujian otomatis dijalankan menggunakan GitHub Actions melalui file `.github/workflows/playwright.yml`.
+## Pengujian dengan GitHub Actions
 
-Workflow menggunakan `strategy.matrix` untuk menjalankan pengujian secara terpisah pada tiga browser:
+Selain menjalankan pengujian melalui CMD, saya juga menggunakan GitHub Actions agar pengujian dapat berjalan secara otomatis. Pada workflow yang dibuat, pengujian dijalankan menggunakan tiga browser, yaitu Chromium, Firefox, dan WebKit.
 
-- Chromium
-- Firefox
-- WebKit
-
-Setiap browser menghasilkan artifact laporan HTML dengan nama masing-masing.
+Setiap browser menjalankan pengujian masing-masing dan menghasilkan laporan yang dapat dilihat melalui GitHub Actions.
 
 ## Hasil Pengujian
 
-Pengujian lokal sebelumnya menghasilkan 51 test berhasil pada tiga browser. Pengujian GitHub Actions juga berhasil dijalankan pada ketiga browser.
+Dari pengujian yang sudah saya jalankan, seluruh 21 pengujian pada file `checkout.spec.js` berhasil dijalankan. Saya mencoba pengujian tersebut menggunakan Chromium, Firefox, dan WebKit. Pengujian melalui GitHub Actions juga berhasil pada ketiga browser tersebut.
