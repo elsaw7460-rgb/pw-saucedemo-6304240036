@@ -27,10 +27,13 @@ pw-saucedemo/
 │   ├── CartPage.js
 │   └── CheckoutPage.js
 ├── tests/
+│   ├── 01-login-pertama.spec.js
 │   ├── fixtures.js
 │   ├── login.spec.js
 │   ├── checkout.spec.js
+│   ├── keranjang-sorting.spec.js
 │   └── problem-user.spec.js
+├── BUG-REPORT.md
 ├── playwright.config.js
 ├── package.json
 ├── package-lock.json
@@ -131,9 +134,11 @@ Pengujian dijalankan pada tiga browser, yaitu Chromium, Firefox, dan WebKit. Has
 
 ## Hasil Pengujian
 
-Dari pengujian yang sudah saya jalankan, terdapat 21 hasil pengujian pada file `checkout.spec.js` yang berhasil dijalankan menggunakan Chromium, Firefox, dan WebKit.
+Dari pengujian yang sudah saya jalankan, file `checkout.spec.js` menghasilkan 21 passed dari tiga browser, yaitu Chromium, Firefox, dan WebKit.
 
-Saya juga menjalankan pengujian pada file `problem-user.spec.js` dengan hasil 6 passed. Pengujian ini menggunakan akun `standard_user` dan `problem_user` pada ketiga browser. Kegagalan pada akun `problem_user` merupakan kegagalan yang memang diharapkan karena terdapat masalah pada kolom Last Name. Oleh karena itu, pengujian tersebut ditandai menggunakan `test.fail()`.
+File `keranjang-sorting.spec.js` menghasilkan 12 passed dari tiga browser. Pengujian pada file `problem-user.spec.js` menghasilkan 6 passed. Pada pengujian ini, kegagalan akun `problem_user` memang diharapkan karena terdapat masalah pada kolom Last Name, sehingga ditandai menggunakan `test.fail()`.
+
+Setelah seluruh pengujian dijalankan, hasil akhirnya menunjukkan 60 passed.
 
 Pengujian melalui GitHub Actions juga berhasil dijalankan pada ketiga browser.
 
